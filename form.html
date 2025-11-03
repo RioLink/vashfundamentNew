@@ -1,0 +1,44 @@
+<html lang="uk"><head><meta http-equiv="origin-trial" content="A7vZI3v+Gz7JfuRolKNM4Aff6zaGuT7X0mf3wtoZTnKv6497cVMnhy03KDqX7kBz/q/iidW7srW31oQbBt4VhgoAAACUeyJvcmlnaW4iOiJodHRwczovL3d3dy5nb29nbGUuY29tOjQ0MyIsImZlYXR1cmUiOiJEaXNhYmxlVGhpcmRQYXJ0eVN0b3JhZ2VQYXJ0aXRpb25pbmczIiwiZXhwaXJ5IjoxNzU3OTgwODAwLCJpc1N1YmRvbWFpbiI6dHJ1ZSwiaXNUaGlyZFBhcnR5Ijp0cnVlfQ==">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка — Ваш Фундамент</title>
+  <link rel="canonical" href="https://example.com/form.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script type="text/javascript" async="" charset="utf-8" src="https://www.gstatic.com/recaptcha/releases/cLm1zuaUXPLFw7nzKiQTH1dX/recaptcha__ru.js" crossorigin="anonymous" integrity="sha384-uh78mKnSMceMW8+yIV6UwuMblYuioHF4EnQRu3/2meatZXnjx5sBf7L52CRsFhvv"></script><script src="https://www.google.com/recaptcha/api.js?render=YOUR_RECAPTCHA_SITE_KEY"></script>
+  <script>
+    function submitLead(e){
+      e.preventDefault();
+      grecaptcha.ready(function(){
+        grecaptcha.execute('YOUR_RECAPTCHA_SITE_KEY',{action:'lead'}).then(function(token){
+          document.getElementById('recaptcha_token').value = token;
+          e.target.submit();
+        });
+      });
+      return false;
+    }
+  </script>
+</head>
+<body class="contact-band" style="min-height:100vh;display:flex;align-items:center">
+  <div class="container">
+    <h1 class="section-title center">Залишіть заявку</h1>
+    <form class="contact-form" action="send.php" method="post" onsubmit="submitLead(event)">
+      <input type="hidden" name="recaptcha_token" id="recaptcha_token">
+      <label>Ім'я
+        <input name="name" type="text" required="">
+      </label>
+      <label>Email
+        <input name="email" type="email" required="">
+      </label>
+      <label>Телефон
+        <input name="phone" type="tel" required="">
+      </label>
+      <label>Повідомлення
+        <textarea name="message" rows="5" required=""></textarea>
+      </label>
+      <button class="btn btn-cta btn-center" type="submit">Надіслати</button>
+    </form>
+  </div>
+
+
+</body></html>
